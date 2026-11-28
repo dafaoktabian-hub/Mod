@@ -57,8 +57,9 @@ public class HitMusicClient implements ClientModInitializer {
             }
             if (pendingOpen && client.currentScreen == null && client.player != null) {
                 pendingOpen = false;
-                client.setScreen(new MusicScreen());
+                client.setScreen(new MotionScreen());
             }
+            Audio.tick(client);
             Finder.tick(client);
             AutoMine.tick(client);
             Modules.tick(client);
