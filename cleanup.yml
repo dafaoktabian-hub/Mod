@@ -1,0 +1,24 @@
+name: Bersihkan File Dobel
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Hapus file dobel dan benerin nama file
+        run: |
+          git rm -f --ignore-unmatch PolinoAudio.java PolinoClient.java PolinoConfig.java PolinoFinder.java PolinoHud.java PolinoMine.java PolinoScreen.java
+          if [ -e "MusicScreen (2).java" ]; then
+            git mv -f "MusicScreen (2).java" MusicScreen.java
+          fi
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git commit -m "Bersihkan file dobel" || echo "Tidak ada perubahan"
+          git push
